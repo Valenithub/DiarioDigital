@@ -1,0 +1,138 @@
+/* ======= CONFIGURACIÓN GENERAL ======= */
+
+body {
+    background-color: #f6b7c7;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.tarjeta {
+    display: block;           /* para que <a> se comporte como tarjeta */
+    text-decoration: none;    /* saca subrayado */
+    color: inherit;           /* mantiene los colores */
+}
+
+
+/* ======= TÍTULO DEL ÍNDICE ======= */
+
+.padre1 {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.indice .titulo1 {
+    font-family: "Pacifico", cursive;
+    font-size: 55px;
+    margin-bottom: 10px;
+    color: rgb(97, 78, 41);
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.15);
+}
+
+.linea {
+    width: 350px;
+    height: 4px;
+    background-color: #5a3d2e;
+    margin: 5px auto 30px auto;
+    border-radius: 10px;
+    opacity: 0.5;
+}
+
+
+.indice .subtitulo1 {
+    font-size: 20px;
+    opacity: 0.8;
+    margin-top: 0;
+    font-style: italic;
+}
+
+
+/* ======= CONTENEDOR DE TARJETAS ======= */
+
+.indice-capitulos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+    padding: 20px;
+}
+
+/* ======= TARJETAS INDIVIDUALES ======= */
+
+.tarjeta {
+    width: 230px;
+    height: 150px;
+    background-color: #ffe8ef;
+    border: 3px solid #f7d7de;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffeef3, #ffdbe7);
+
+    animation: aparecer 0.8s ease forwards;
+    opacity: 0;
+
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+/* Título dentro de tarjeta */
+.tarjeta h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #5a3d2e;
+}
+
+/* Texto dentro de tarjeta */
+.tarjeta p {
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+#corazones span {
+    position: fixed;
+    color: rgba(255, 110, 130, 0.35);
+    font-size: 20px;
+    z-index: -1;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+
+/* ======= RESPONSIVE ======= */
+
+@media (max-width: 900px) {
+    .indice-capitulos {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .tarjeta {
+        width: 70%;
+        max-width: 300px;
+    }
+}
+
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+

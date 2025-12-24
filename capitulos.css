@@ -1,0 +1,84 @@
+/* ====== BASE ====== */
+* { box-sizing: border-box; }
+
+body {
+  background-color: #f6b7c7;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #5a3d2e;
+}
+
+/* Contenedor general: centra y da aire en móvil */
+.capitulo {
+  width: min(900px, 92vw);          /* laptop: hasta 900px, móvil: 92% del ancho */
+  margin: clamp(20px, 5vw, 50px) auto;
+  background: #ffe8ef;
+  padding: clamp(18px, 4vw, 44px);  /* se adapta solo */
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: aparecer 0.8s ease forwards;
+}
+
+/* Volver */
+.volver {
+  display: inline-block;
+  margin: 18px clamp(12px, 4vw, 28px);
+  text-decoration: none;
+  font-size: 16px;
+  color: #5a3d2e;
+  opacity: 0.85;
+}
+.volver:hover { opacity: 1; }
+
+/* Títulos responsivos */
+.capitulo h1 {
+  font-family: "Pacifico", cursive;
+  font-size: clamp(32px, 6vw, 54px);  /* móvil->laptop */
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+.capitulo h2 {
+  text-align: center;
+  font-weight: normal;
+  font-style: italic;
+  margin: 0;
+  opacity: 0.85;
+  font-size: clamp(16px, 3.5vw, 22px);
+}
+
+/* Línea */
+.linea {
+  width: min(240px, 60vw);
+  height: 4px;
+  background-color: #5a3d2e;
+  margin: 22px auto;
+  border-radius: 10px;
+  opacity: 0.5;
+}
+
+/* Texto responsivo */
+.capitulo p {
+  font-size: clamp(16px, 2.8vw, 19px);
+  line-height: 1.75;
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+/* Cierre */
+.cierre {
+  font-style: italic;
+  font-size: clamp(17px, 3vw, 20px);
+  margin-top: 22px;
+}
+
+/* ====== MEJORAS MÓVIL ====== */
+@media (max-width: 480px) {
+  .capitulo p { text-align: left; }   /* en pantallas chicas se lee mejor */
+}
+
+/* Animación */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
